@@ -1,0 +1,10 @@
+name = "StringsAndHeaps"
+version = "0.1.0"
+defaultTargets = ["stringsandheaps"]
+
+[[lean_lib]]
+name = "StringsAndHeaps"
+
+[[lean_exe]]
+name = "stringsandheaps"
+root = "Main"
