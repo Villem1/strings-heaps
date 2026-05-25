@@ -442,3 +442,13 @@ def prod
     (prod_eps lh_e.epsilon lh_f.epsilon)
     (prod_cnfl_impl_comp lh_e lh_f)
     (prod_covers_impl_cnfl lh_e lh_f)
+
+def heapVertices {n : Nat} {P : Type} {c : Conflict P} [ToString P] (lh : LabeledHeap n P c) : List (Nat × String) :=
+  (List.finRange n).map fun i => (i.val, toString (lh.epsilon i))
+
+/-- Get all edges of the heap based on the partial order relation -/
+def heapEdges {n : Nat} {P : Type} {c : Conflict P} (lh : LabeledHeap n P c) : List (Nat × Nat) :=
+  let finList := List.finRange n
+  finList.flatMap fun i =>
+    finList.filterMap fun j =>
+      if lh.po.rel i j then some (i.val, j.val) else none
